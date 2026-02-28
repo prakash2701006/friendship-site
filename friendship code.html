@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friend 💖</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffd1ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    width: 90%;
+    max-width: 380px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 24px;
+}
+
+.question {
+    font-size: 20px;
+    margin: 20px 0;
+    color: #333;
+}
+
+.buttons {
+    margin-top: 15px;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.2s;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #4CAF50;
+    color: white;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: 0;
+    animation: float 6s linear infinite;
+    color: #ff4d6d;
+}
+
+@keyframes float {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-800px); opacity: 0;}
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+    h1 { font-size: 20px; }
+    .question { font-size: 18px; }
+    button { font-size: 14px; padding: 10px 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Friendship Test 💖</h1>
+
+    <!-- Question 1 -->
+    <div id="q1">
+        <div class="question">Am I your best friend?</div>
+        <div class="buttons">
+            <button class="yes" onclick="goQ2()">Yes</button>
+            <button class="no" id="no1" 
+                onmouseover="moveBtn(this)" 
+                ontouchstart="moveBtn(this)">No</button>
+        </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div id="q2" style="display:none;">
+        <div class="question">Do you have another best friend without me?</div>
+        <div class="buttons">
+            <button class="yes" id="yes2" 
+                onmouseover="moveBtn(this)" 
+                ontouchstart="moveBtn(this)">Yes</button>
+            <button class="no" onclick="finish()">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function moveBtn(btn) {
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 120);
+    btn.style.position = "fixed";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function goQ2() {
+    document.getElementById("q1").style.display = "none";
+    document.getElementById("q2").style.display = "block";
+}
+
+function finish() {
+    document.body.innerHTML = `
+        <div style="text-align:center;">
+            <h1 style="color:#ff4d6d;">Yayyy 🥰</h1>
+            <h2>You are my only best friend 💖</h2>
+            <h3>Best friends forever ♾️</h3>
+        </div>
+    `;
+}
+
+/* Heart animation */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
